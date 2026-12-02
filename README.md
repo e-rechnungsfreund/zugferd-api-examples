@@ -39,6 +39,32 @@ node zugferd.mjs    # Node.js 18+ (ohne Abhängigkeiten)
 Jedes Skript legt in Ihrem Konto eine neue Rechnung mit der Nummer aus `invoice.json` an (zählt in das
 Rechnungskontingent Ihres Plans). Für weitere Läufe die `invoice_number` ändern.
 
+## Anleitungen
+
+Vollständige Skripte zu den Schritt-für-Schritt-Anleitungen im
+[Entwicklerbereich](https://www.e-rechnungsfreund.de/de/api/?mtm_campaign=profil-github):
+
+| Anleitung | Dateien |
+|---|---|
+| Erste E-Rechnung: Konto prüfen, Rechnung anlegen, ZUGFeRD-PDF und XRechnung-XML laden | `first_invoice.sh`, `first_invoice.py`, [`xrechnung-invoice.json`](xrechnung-invoice.json) |
+| Prüffehler verstehen und beheben: Feldfehler, Geschäftsregeln mit `validate_draft`, Regel-Erklärung | `check_invoice.sh`, `check_invoice.py` |
+| Webhook-Empfänger: Signatur prüfen, Duplikate erkennen, sofort mit 2xx antworten | `webhook_receiver_flask.py` (Python, Flask), `webhook_receiver_express.mjs` (Node.js, Express), `webhook_send_test.sh`/`.py` (signierte Testnachricht an den lokalen Empfänger), [`webhook_signature_example.json`](webhook_signature_example.json) (Testwerte für die eigene Signaturprüfung) |
+| Ausgangsrechnung im Lebenszyklus: anlegen und exportieren, Status `issued`, Zahlung erfassen, bezahlte Rechnungen abfragen | `invoice_lifecycle.sh`, `invoice_lifecycle.py` |
+| Eingangsrechnung prüfen und übernehmen: Prüfbericht auswerten, als Eingangsrechnung ablegen, optional freigeben | `incoming_invoice.sh`, `incoming_invoice.py` |
+| Export für den Steuerberater: ZIP eines Monats anfordern und laden (Plan mit Steuerberater-Export nötig) | `tax_advisor_export.sh`, `tax_advisor_export.py` |
+
+```bash
+./first_invoice.sh                       # bzw. python first_invoice.py
+./invoice_lifecycle.sh                   # bzw. python invoice_lifecycle.py
+./incoming_invoice.sh rechnung.xml --approve   # bzw. python incoming_invoice.py rechnung.xml --approve
+./tax_advisor_export.sh 2026-10          # ohne Monat: Vormonat; bzw. python tax_advisor_export.py
+python check_invoice.py invoice.json     # --create legt die Rechnung an, wenn die Prüfung sauber ist
+WEBHOOK_SECRET=... python webhook_receiver_flask.py   # bzw. node webhook_receiver_express.mjs
+WEBHOOK_SECRET=... ./webhook_send_test.sh             # in einem zweiten Terminal
+```
+
+Die Webhook-Skripte brauchen kein `API_KEY`, sondern das Signatur-Geheimnis des Webhook-Ziels in `WEBHOOK_SECRET`.
+
 ## Postman, Bruno, Insomnia
 
 Postman, Bruno und Insomnia importieren das OpenAPI-Schema direkt: „Import“ → URL

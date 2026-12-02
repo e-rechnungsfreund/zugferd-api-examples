@@ -1,0 +1,6 @@
+{
+  "secret": "whsec_example_secret_only_for_testing",
+  "timestamp": "1795601700",
+  "body": "{\"id\":\"5f0c6c1e-3c1b-4c7e-9a43-0d6c2b7f1a2e\",\"event\":\"invoice.paid\",\"created_at\":\"2026-11-25T10:15:00.123456+00:00\",\"data\":{\"managed_invoice_id\":1234,\"invoice_id\":\"b3a9e2d4-7f61-4f0e-8a51-2c4d9e0f6a77\",\"direction\":\"outgoing\",\"status\":\"paid\"}}",
+  "signature": "v1=5126fcd1bbd70bc6e7ffde57486e0999cae7cca7e7cf0943faa0d97a9114d098"
+}
