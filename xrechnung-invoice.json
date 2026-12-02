@@ -1,0 +1,60 @@
+{
+  "invoice_number": "RE-2026-002",
+  "issue_date": "2026-10-01",
+  "delivery_date": "2026-10-01",
+  "type_code": "380",
+  "currency_code": "EUR",
+  "payment_terms": "Zahlbar innerhalb von 14 Tagen ohne Abzug",
+  "profile": "XRECHNUNG",
+  "specification_identifier": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+  "business_process_type": "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0",
+  "buyer_reference": "04011000-12345-03",
+  "seller": {
+    "name": "Muster GmbH",
+    "street": "Musterstraße 1",
+    "postal_code": "10115",
+    "city": "Berlin",
+    "country_code": "DE",
+    "vat_id": "DE123456789",
+    "contact_name": "Max Mustermann",
+    "contact_phone": "+49 30 12345678",
+    "contact_email": "rechnung@muster.example",
+    "electronic_address": "rechnung@muster.example",
+    "electronic_address_scheme": "EM"
+  },
+  "buyer": {
+    "name": "Stadtverwaltung Musterstadt",
+    "street": "Rathausplatz 1",
+    "postal_code": "80331",
+    "city": "München",
+    "country_code": "DE",
+    "electronic_address": "991-33333TEST-33",
+    "electronic_address_scheme": "0204"
+  },
+  "payment_means": [
+    {
+      "type_code": "58",
+      "iban": "DE02120300000000202051",
+      "account_name": "Muster GmbH"
+    }
+  ],
+  "items": [
+    {
+      "line_id": "1",
+      "name": "Beratungsleistung",
+      "quantity": "8",
+      "unit_code": "HUR",
+      "net_price": "95.00",
+      "tax_category": "S",
+      "tax_rate": "19.00"
+    }
+  ],
+  "tax_breakdowns": [
+    {
+      "tax_category": "S",
+      "tax_rate": "19.00",
+      "basis_amount": "760.00",
+      "tax_amount": "144.40"
+    }
+  ]
+}
