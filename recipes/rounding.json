@@ -1,0 +1,70 @@
+{
+  "invoice_number": "RE-2026-101",
+  "issue_date": "2026-10-01",
+  "delivery_date": "2026-10-01",
+  "type_code": "380",
+  "currency_code": "EUR",
+  "payment_terms": "Zahlbar innerhalb von 14 Tagen ohne Abzug",
+  "seller": {
+    "name": "Muster GmbH",
+    "street": "Musterstraße 1",
+    "postal_code": "10115",
+    "city": "Berlin",
+    "country_code": "DE",
+    "vat_id": "DE123456789"
+  },
+  "buyer": {
+    "name": "Käufer AG",
+    "street": "Käuferstraße 5",
+    "postal_code": "80331",
+    "city": "München",
+    "country_code": "DE",
+    "vat_id": "DE987654321"
+  },
+  "items": [
+    {
+      "line_id": "1",
+      "name": "Schrauben M4",
+      "quantity": "100",
+      "unit_code": "C62",
+      "net_price": "0.0129",
+      "tax_category": "S",
+      "tax_rate": "19.00"
+    },
+    {
+      "line_id": "2",
+      "name": "Dübel 6 mm",
+      "quantity": "100",
+      "unit_code": "C62",
+      "net_price": "0.0229",
+      "tax_category": "S",
+      "tax_rate": "19.00"
+    },
+    {
+      "line_id": "3",
+      "name": "Anfahrt",
+      "quantity": "0.5",
+      "unit_code": "HUR",
+      "net_price": "6.58",
+      "tax_category": "S",
+      "tax_rate": "19.00"
+    },
+    {
+      "line_id": "4",
+      "name": "Montage",
+      "quantity": "3",
+      "unit_code": "HUR",
+      "net_price": "33.333",
+      "tax_category": "S",
+      "tax_rate": "19.00"
+    }
+  ],
+  "tax_breakdowns": [
+    {
+      "tax_category": "S",
+      "tax_rate": "19.00",
+      "basis_amount": "0.00",
+      "tax_amount": "0.00"
+    }
+  ]
+}

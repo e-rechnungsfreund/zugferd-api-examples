@@ -1,0 +1,54 @@
+{
+  "invoice_number": "RC-2026-001",
+  "issue_date": "2026-10-01",
+  "delivery_date": "2026-09-28",
+  "type_code": "380",
+  "currency_code": "EUR",
+  "payment_terms": "Zahlbar innerhalb von 30 Tagen ohne Abzug",
+  "seller": {
+    "name": "Elektro Beispiel GmbH",
+    "street": "Werkstattweg 8",
+    "postal_code": "50667",
+    "city": "Köln",
+    "country_code": "DE",
+    "vat_id": "DE123456789"
+  },
+  "buyer": {
+    "name": "Muster Bau GmbH",
+    "street": "Baustraße 15",
+    "postal_code": "40210",
+    "city": "Düsseldorf",
+    "country_code": "DE",
+    "vat_id": "DE987654321"
+  },
+  "items": [
+    {
+      "line_id": "1",
+      "name": "Elektroinstallation Neubau Musterweg 1, Erdgeschoss",
+      "quantity": "24",
+      "unit_code": "HUR",
+      "net_price": "65.00",
+      "tax_category": "AE",
+      "tax_rate": "0.00"
+    },
+    {
+      "line_id": "2",
+      "name": "Installationsmaterial (Kabel, Dosen, Verteiler)",
+      "quantity": "1",
+      "unit_code": "C62",
+      "net_price": "840.00",
+      "tax_category": "AE",
+      "tax_rate": "0.00"
+    }
+  ],
+  "tax_breakdowns": [
+    {
+      "tax_category": "AE",
+      "tax_rate": "0.00",
+      "basis_amount": "0.00",
+      "tax_amount": "0.00",
+      "exemption_reason": "Steuerschuldnerschaft des Leistungsempfängers",
+      "exemption_reason_code": "VATEX-EU-AE"
+    }
+  ]
+}

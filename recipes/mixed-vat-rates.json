@@ -1,0 +1,67 @@
+{
+  "invoice_number": "RE-2026-102",
+  "issue_date": "2026-10-01",
+  "delivery_date": "2026-10-01",
+  "type_code": "380",
+  "currency_code": "EUR",
+  "payment_terms": "Zahlbar innerhalb von 14 Tagen ohne Abzug",
+  "seller": {
+    "name": "Muster GmbH",
+    "street": "Musterstraße 1",
+    "postal_code": "10115",
+    "city": "Berlin",
+    "country_code": "DE",
+    "vat_id": "DE123456789"
+  },
+  "buyer": {
+    "name": "Käufer AG",
+    "street": "Käuferstraße 5",
+    "postal_code": "80331",
+    "city": "München",
+    "country_code": "DE",
+    "vat_id": "DE987654321"
+  },
+  "items": [
+    {
+      "line_id": "1",
+      "name": "Seminar E-Rechnung",
+      "quantity": "1",
+      "unit_code": "C62",
+      "net_price": "450.00",
+      "tax_category": "S",
+      "tax_rate": "19.00"
+    },
+    {
+      "line_id": "2",
+      "name": "Fachbuch E-Rechnung",
+      "quantity": "2",
+      "unit_code": "C62",
+      "net_price": "39.90",
+      "tax_category": "S",
+      "tax_rate": "7.00"
+    }
+  ],
+  "allowances_charges": [
+    {
+      "is_charge": false,
+      "amount": "10.00",
+      "reason": "Rabatt Seminar",
+      "tax_category": "S",
+      "tax_rate": "19.00"
+    }
+  ],
+  "tax_breakdowns": [
+    {
+      "tax_category": "S",
+      "tax_rate": "19.00",
+      "basis_amount": "0.00",
+      "tax_amount": "0.00"
+    },
+    {
+      "tax_category": "S",
+      "tax_rate": "7.00",
+      "basis_amount": "0.00",
+      "tax_amount": "0.00"
+    }
+  ]
+}

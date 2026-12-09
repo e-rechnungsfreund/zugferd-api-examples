@@ -65,6 +65,28 @@ WEBHOOK_SECRET=... ./webhook_send_test.sh             # in einem zweiten Termina
 
 Die Webhook-Skripte brauchen kein `API_KEY`, sondern das Signatur-Geheimnis des Webhook-Ziels in `WEBHOOK_SECRET`.
 
+## Rezepte für Sonderfälle
+
+Rechnungsdaten zu den [Rezepten im Entwicklerbereich](https://www.e-rechnungsfreund.de/de/api/recipes/?mtm_campaign=profil-github), je Datei ein Sonderfall.
+Aufruf wie `invoice.json`: zuerst `POST /api/v1/invoices/validate_draft/` (prüft, speichert nichts), dann
+`POST /api/v1/invoices/`. Summen und Steuerbeträge rechnet der Server; `basis_amount` und `tax_amount` in
+`tax_breakdowns` sind nur Platzhalter.
+
+| Rezept | Datei |
+|---|---|
+| [Rundung und Summen](https://www.e-rechnungsfreund.de/de/api/recipes/rounding/?mtm_campaign=profil-github) (BR-CO-10, BR-CO-13, BR-CO-15, BR-CO-17) | [`recipes/rounding.json`](recipes/rounding.json) |
+| [Mischsätze 19 % und 7 % mit Rabatt](https://www.e-rechnungsfreund.de/de/api/recipes/mixed-vat-rates/?mtm_campaign=profil-github) (BR-S-08) | [`recipes/mixed-vat-rates.json`](recipes/mixed-vat-rates.json) |
+| [Kleinunternehmer nach § 19 UStG](https://www.e-rechnungsfreund.de/de/api/recipes/small-business/?mtm_campaign=profil-github), Kategorie E mit Befreiungsgrund (BR-E-10, BR-S-05) | [`recipes/small-business.json`](recipes/small-business.json) |
+| [Reverse Charge nach § 13b UStG](https://www.e-rechnungsfreund.de/de/api/recipes/reverse-charge/?mtm_campaign=profil-github), Kategorie AE mit VATEX-EU-AE (BR-AE-02, BR-AE-10) | [`recipes/reverse-charge.json`](recipes/reverse-charge.json) |
+| [Storno/Korrektur](https://www.e-rechnungsfreund.de/de/api/recipes/credit-note/?mtm_campaign=profil-github) mit Typcode 381 und Bezug auf die Ursprungsrechnung (BR-27, BR-55) | [`recipes/credit-note.json`](recipes/credit-note.json) |
+| [Schlussrechnung nach einer Abschlagsrechnung](https://www.e-rechnungsfreund.de/de/api/recipes/final-invoice/?mtm_campaign=profil-github), gezahlter Betrag BT-113 (BR-CO-16) | [`recipes/final-invoice.json`](recipes/final-invoice.json) |
+| [XRechnung an eine Behörde mit Leitweg-ID](https://www.e-rechnungsfreund.de/de/api/recipes/leitweg-id/?mtm_campaign=profil-github) (BR-DE-15) | [`xrechnung-invoice.json`](xrechnung-invoice.json) |
+
+```bash
+curl -sS -X POST "$API_BASE_URL/api/v1/invoices/validate_draft/" -H "Authorization: Api-Key $API_KEY" \
+  -H "Content-Type: application/json" -d @recipes/small-business.json
+```
+
 ## Postman, Bruno, Insomnia
 
 Postman, Bruno und Insomnia importieren das OpenAPI-Schema direkt: „Import“ → URL

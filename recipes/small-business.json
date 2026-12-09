@@ -1,0 +1,57 @@
+{
+  "invoice_number": "KU-2026-001",
+  "issue_date": "2026-10-01",
+  "delivery_date": "2026-09-28",
+  "type_code": "380",
+  "currency_code": "EUR",
+  "payment_terms": "Zahlbar innerhalb von 14 Tagen ohne Abzug",
+  "seller": {
+    "name": "Grafikdesign Anna Beispiel",
+    "street": "Atelierweg 3",
+    "postal_code": "04109",
+    "city": "Leipzig",
+    "country_code": "DE",
+    "tax_id": "231/123/45678",
+    "identifiers": [
+      {
+        "identifier": "LIEF-10017"
+      }
+    ]
+  },
+  "buyer": {
+    "name": "Café Sonnenschein",
+    "street": "Marktplatz 7",
+    "postal_code": "04109",
+    "city": "Leipzig",
+    "country_code": "DE"
+  },
+  "items": [
+    {
+      "line_id": "1",
+      "name": "Logo-Entwurf",
+      "quantity": "1",
+      "unit_code": "C62",
+      "net_price": "450.00",
+      "tax_category": "E",
+      "tax_rate": "0.00"
+    },
+    {
+      "line_id": "2",
+      "name": "Visitenkarten-Layout",
+      "quantity": "2",
+      "unit_code": "HUR",
+      "net_price": "60.00",
+      "tax_category": "E",
+      "tax_rate": "0.00"
+    }
+  ],
+  "tax_breakdowns": [
+    {
+      "tax_category": "E",
+      "tax_rate": "0.00",
+      "basis_amount": "0.00",
+      "tax_amount": "0.00",
+      "exemption_reason": "Kein Ausweis von Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG"
+    }
+  ]
+}
