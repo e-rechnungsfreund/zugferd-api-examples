@@ -1,0 +1,25 @@
+# Example workflow: validate the e-invoices of a repository on every push and pull request.
+# Copy to .github/workflows/validate-e-invoices.yml and store the API key as repository secret E_INVOICE_API_KEY
+# (Settings > Secrets and variables > Actions). A test key (prefix erf_test_) does not use the plan's quota.
+name: Validate e-invoices
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Optional: generate the invoices first, e.g. with the tests of your ZUGFeRD library.
+      - uses: e-rechnungsfreund/validate-e-invoice-action@v1
+        with:
+          files: |
+            invoices/**/*.xml
+            invoices/**/*.pdf
+          api-key: ${{ secrets.E_INVOICE_API_KEY }}
+          fail-on: error

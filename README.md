@@ -87,6 +87,15 @@ curl -sS -X POST "$API_BASE_URL/api/v1/invoices/validate_draft/" -H "Authorizati
   -H "Content-Type: application/json" -d @recipes/small-business.json
 ```
 
+## GitHub Action
+
+[`validate-e-invoices.yml`](validate-e-invoices.yml) ist ein Beispiel-Workflow für die GitHub Action
+[E-Rechnung prüfen](https://github.com/e-rechnungsfreund/validate-e-invoice-action): Er prüft bei jedem Push und
+Pull Request die Rechnungsdateien des Repos über `POST /api/v1/validate/` und schreibt das Ergebnis je Datei in die
+Job-Zusammenfassung. Datei nach `.github/workflows/` kopieren und den API-Key als Repository-Secret
+`E_INVOICE_API_KEY` hinterlegen (Settings > Secrets and variables > Actions); ein Test-Key (Präfix `erf_test_`)
+zählt nicht zum Kontingent des Plans.
+
 ## Postman, Bruno, Insomnia
 
 Postman, Bruno und Insomnia importieren das OpenAPI-Schema direkt: „Import“ → URL
@@ -119,7 +128,8 @@ Minimal examples (curl, Python, PHP, Node.js) for the public REST API of
 [E-Rechnungsfreund](https://www.e-rechnungsfreund.de/en/api/?mtm_campaign=profil-github): create an invoice from
 `invoice.json`, generate a ZUGFeRD PDF (PDF/A-3b, EN 16931) and validate it. Set your API key in the environment
 variable `API_KEY` and run one of the scripts. OpenAPI schema: <https://www.e-rechnungsfreund.de/api/v1/schema/>,
-interactive docs: <https://www.e-rechnungsfreund.de/api/v1/docs/>.
+interactive docs: <https://www.e-rechnungsfreund.de/api/v1/docs/>. To validate e-invoices in GitHub Actions, see
+`validate-e-invoices.yml` and the action [Validate e-invoice](https://github.com/e-rechnungsfreund/validate-e-invoice-action).
 
 ## Lizenz / License
 
