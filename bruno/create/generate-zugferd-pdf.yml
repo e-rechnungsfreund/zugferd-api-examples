@@ -1,0 +1,27 @@
+info:
+  name: ZUGFeRD-PDF erzeugen
+  type: http
+  seq: 2
+  tags:
+    - changes-data
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/invoices/:id/generate_zugferd_pdf/"
+  params:
+    - name: id
+      value: "{{invoiceId}}"
+      type: path
+      description: ID der Rechnung, kommt aus „Rechnung anlegen“
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+docs: |-
+  **Dauerhafte Änderung:** erzeugt das ZUGFeRD-PDF (PDF/A-3b mit eingebettetem XML) und speichert es zur Rechnung.
+
+  Die Antwort ist die Datei selbst, speichern mit „Download Response“. Besteht die Rechnung die Prüfung nicht, kommt
+  Status 400 mit den verletzten Regeln.

@@ -1,0 +1,8 @@
+name: Production
+variables:
+  - name: baseUrl
+    value: https://www.e-rechnungsfreund.de
+    description: Adresse der Anwendung, ohne Schrägstrich am Ende
+  - secret: true
+    name: apiKey
+    description: API-Key aus dem Konto („API-Keys & KI-Assistenten“); Bruno speichert den Wert nur lokal

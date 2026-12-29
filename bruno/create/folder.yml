@@ -1,0 +1,7 @@
+info:
+  name: Rechnung anlegen
+  type: folder
+  seq: 3
+
+docs: |-
+  Rechnung aus JSON anlegen, ZUGFeRD-PDF erzeugen und laden. Der Reihe nach senden.

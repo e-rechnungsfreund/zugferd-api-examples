@@ -1,0 +1,19 @@
+info:
+  name: Konto ansehen
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/account/"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+docs: |-
+  Zeigt Plan, Berechtigungen und verbleibende Kontingente. Gut als erster Aufruf, um den API-Key zu prüfen.
+
+  Ändert nichts und zählt zu keinem Kontingent.

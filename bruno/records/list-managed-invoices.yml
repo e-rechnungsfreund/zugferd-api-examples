@@ -1,0 +1,48 @@
+info:
+  name: Rechnungsakten suchen
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/managed-invoices/?invoice_id={{invoiceId}}&limit=50"
+  params:
+    - name: invoice_id
+      value: "{{invoiceId}}"
+      type: query
+      description: Nur die Akte dieser Rechnung; für die ganze Liste abschalten
+    - name: limit
+      value: "50"
+      type: query
+      description: Höchstzahl der Treffer (1 bis 500)
+    - name: direction
+      value: outgoing
+      type: query
+      description: outgoing (ausgehend) oder incoming (eingehend)
+      disabled: true
+    - name: due_state
+      value: overdue
+      type: query
+      description: open (offen), overdue (überfällig) oder paid (bezahlt)
+      disabled: true
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // Nur bei genau einem Treffer übernehmen, sonst würde „Status setzen“ eine beliebige Rechnung ändern.
+        // X-Total-Count zählt alle Treffer, res.body nur die gelieferten (Parameter limit).
+        bru.deleteVar("managedInvoiceId");
+        if (res.status === 200 && res.body.length === 1 && String(res.getHeader("x-total-count")) === "1") {
+          bru.setVar("managedInvoiceId", res.body[0].id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+docs: |-
+  Liest Rechnungsakten, voreingestellt nur die Akte der zuvor angelegten Rechnung. Bei genau einem Treffer steht dessen
+  `id` den nächsten Aufrufen als `managedInvoiceId` zur Verfügung.
+
+  Ändert nichts. Braucht einen Live-Key.
