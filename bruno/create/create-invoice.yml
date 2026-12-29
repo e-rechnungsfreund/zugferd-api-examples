@@ -1,0 +1,81 @@
+info:
+  name: Rechnung anlegen
+  type: http
+  seq: 1
+  tags:
+    - changes-data
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/invoices/"
+  body:
+    type: json
+    data: |-
+      {
+        "invoice_number": "RE-2026-001",
+        "issue_date": "2026-10-01",
+        "delivery_date": "2026-10-01",
+        "type_code": "380",
+        "currency_code": "EUR",
+        "payment_terms": "Zahlbar innerhalb von 14 Tagen ohne Abzug",
+        "seller": {
+          "name": "Muster GmbH",
+          "street": "Musterstraße 1",
+          "postal_code": "10115",
+          "city": "Berlin",
+          "country_code": "DE",
+          "vat_id": "DE123456789",
+          "contact_name": "Max Mustermann",
+          "contact_phone": "+49 30 12345678",
+          "contact_email": "rechnung@muster.example"
+        },
+        "buyer": {
+          "name": "Käufer AG",
+          "street": "Käuferstraße 5",
+          "postal_code": "80331",
+          "city": "München",
+          "country_code": "DE",
+          "vat_id": "DE987654321"
+        },
+        "items": [
+          {
+            "line_id": "1",
+            "name": "Beratungsleistung",
+            "quantity": "8",
+            "unit_code": "HUR",
+            "net_price": "95.00",
+            "tax_category": "S",
+            "tax_rate": "19.00"
+          }
+        ],
+        "tax_breakdowns": [
+          {
+            "tax_category": "S",
+            "tax_rate": "19.00",
+            "basis_amount": "760.00",
+            "tax_amount": "144.40"
+          }
+        ]
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // IDs für die nächsten Aufrufe; eine alte Rechnungsakte nicht weiterverwenden
+        bru.deleteVar("managedInvoiceId");
+        bru.deleteVar("invoiceId");
+        if (res.status === 201) {
+          bru.setVar("invoiceId", res.body.id);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+
+docs: |-
+  **Dauerhafte Änderung:** legt bei jedem Senden eine neue Rechnung im Konto an, auch wenn die Nummer schon vergeben ist
+  (dann mit Hinweis in `warnings`). Vorher `invoice_number` ändern. Mit einem Live-Key zählt sie zum Kontingent des
+  Plans, mit einem Test-Key entsteht nur eine Test-Rechnung.
+
+  Die `id` der Antwort steht den nächsten Aufrufen als `invoiceId` zur Verfügung.

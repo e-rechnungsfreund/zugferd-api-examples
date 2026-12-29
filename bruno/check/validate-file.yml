@@ -1,0 +1,45 @@
+info:
+  name: Datei prüfen
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/validate/?include_explanations=true&language=de"
+  params:
+    - name: include_explanations
+      value: "true"
+      type: query
+      description: Erklärungen zu den gemeldeten Regeln mitliefern
+    - name: language
+      value: de
+      type: query
+      description: Sprache der Erklärungen (de oder en)
+    - name: report_pdf
+      value: "true"
+      type: query
+      description: Zusätzlich einen kurzlebigen Link auf den Prüfbericht als PDF liefern
+      disabled: true
+  body:
+    type: multipart-form
+    data:
+      - name: invoice_file
+        type: file
+        value:
+          - files/BR-DE-15.xml
+        description: XML oder PDF; durch eine eigene Datei ersetzbar
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+docs: |-
+  Prüft eine vorhandene E-Rechnung (XML oder PDF).
+
+  Die Beispieldatei `files/BR-DE-15.xml` enthält absichtlich einen Fehler: Es fehlt die Leitweg-ID. Die Antwort hat
+  deshalb Status 200, aber `is_valid` ist `false`, und `findings` nennt die Regel BR-DE-15.
+
+  Die Prüfung zählt zum Prüfkontingent des Plans, mit einem Test-Key stattdessen zum Tageslimit der Test-Keys. Es wird
+  keine Rechnung angelegt.

@@ -1,0 +1,7 @@
+info:
+  name: Rechnung prüfen
+  type: folder
+  seq: 2
+
+docs: |-
+  Rechnungsdaten oder eine fertige Datei prüfen und gemeldete Regeln nachschlagen. Legt keine Rechnung an.

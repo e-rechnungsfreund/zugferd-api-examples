@@ -1,0 +1,29 @@
+opencollection: 1.0.0
+info:
+  name: E-Rechnungsfreund API
+  version: "1"
+
+request:
+  headers:
+    - name: Authorization
+      value: "Api-Key {{apiKey}}"
+      description: API-Key aus der geheimen Umgebungsvariable apiKey
+
+docs: |-
+  # Rechnungen per API prüfen, anlegen und verwalten
+
+  Aufrufe der Public API `/api/v1/` mit künstlichen Beispieldaten.
+
+  1. Umgebung **Production** wählen und dort im Reiter „Secrets“ den Wert von `apiKey` eintragen. Bruno speichert ihn nur
+     lokal, nicht in den Dateien der Collection.
+  2. **Konto ansehen** senden: Status 200 heißt, der Key funktioniert.
+  3. Die Ordner der Reihe nach ausprobieren. Die Aufrufe übernehmen IDs aus der Antwort des vorigen Aufrufs.
+
+  Zum Ausprobieren einen **Test-Key** (beginnt mit `erf_test_`) nehmen: Er arbeitet nur mit Test-Rechnungen. Der Ordner
+  „Rechnungsakten“ braucht einen Live-Key, Test-Keys lehnt die API dort mit 403 ab. Ein Lauf der ganzen Collection mit
+  einem Test-Key meldet dort deshalb drei Fehler: 403 beim Suchen, danach zweimal 404, weil die ID der Akte fehlt.
+
+  **Dauerhafte Änderungen:** Aufrufe mit dem Tag `changes-data` legen im Konto etwas an oder ändern es. Beim Ausführen der
+  ganzen Collection diesen Tag unter „Exclude Tags“ eintragen, wenn das nicht gewünscht ist. Mit einem Live-Key legt ein
+  Lauf der ganzen Collection sonst eine Rechnung an und stellt sie endgültig aus. Ohne diese Aufrufe fehlen die IDs:
+  Datei laden und Rechnungsakte lesen schlagen dann erwartungsgemäß fehl.

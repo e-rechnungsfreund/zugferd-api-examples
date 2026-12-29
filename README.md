@@ -67,7 +67,7 @@ Die Webhook-Skripte brauchen kein `API_KEY`, sondern das Signatur-Geheimnis des 
 
 ## Rezepte für Sonderfälle
 
-Rechnungsdaten zu den [Rezepten im Entwicklerbereich](https://www.e-rechnungsfreund.de/de/api/recipes/?mtm_campaign=profil-github), je Datei ein Sonderfall.
+Rechnungsdaten zu den [Rezepten im Entwicklerbereich](https://www.e-rechnungsfreund.de/de/api/?mtm_campaign=profil-github), je Datei ein Sonderfall.
 Aufruf wie `invoice.json`: zuerst `POST /api/v1/invoices/validate_draft/` (prüft, speichert nichts), dann
 `POST /api/v1/invoices/`. Summen und Steuerbeträge rechnet der Server; `basis_amount` und `tax_amount` in
 `tax_breakdowns` sind nur Platzhalter.
@@ -96,9 +96,41 @@ Job-Zusammenfassung. Datei nach `.github/workflows/` kopieren und den API-Key al
 `E_INVOICE_API_KEY` hinterlegen (Settings > Secrets and variables > Actions); ein Test-Key (Präfix `erf_test_`)
 zählt nicht zum Kontingent des Plans.
 
-## Postman, Bruno, Insomnia
+## Bruno-Collection
 
-Postman, Bruno und Insomnia importieren das OpenAPI-Schema direkt: „Import“ → URL
+[`bruno/`](bruno) ist eine fertige Collection für den API-Client [Bruno](https://www.usebruno.com/) (ab Version 3.1, Format
+[OpenCollection YAML](https://docs.usebruno.com/opencollection-yaml/overview)). Alle Beispieldaten sind künstlich.
+
+| Ordner | Aufrufe |
+|---|---|
+| (oben) | Konto ansehen, gut als Test des API-Keys |
+| Rechnung prüfen | Rechnungsdaten prüfen, Datei prüfen, Regel nachschlagen |
+| Rechnung anlegen | Rechnung anlegen, ZUGFeRD-PDF erzeugen, Datei laden |
+| Rechnungsakten | Rechnungsakten suchen und lesen, Status setzen |
+
+1. In Bruno „Open Collection“ wählen und den Ordner `bruno` öffnen.
+2. Umgebung „Production“ wählen und dort als geheime Variable `apiKey` den API-Key eintragen. Bruno speichert den Wert
+   verschlüsselt auf Ihrem Rechner, nicht in den Dateien der Collection.
+3. „Konto ansehen“ senden, danach die Ordner der Reihe nach. Die Aufrufe übernehmen die IDs aus der vorigen Antwort.
+
+Zum Ausprobieren einen Test-Key (beginnt mit `erf_test_`) nehmen: Er legt nur Test-Rechnungen an. Der Ordner
+„Rechnungsakten“ braucht einen Live-Key, Test-Keys lehnt die API dort mit `403` ab. **Dauerhafte Änderungen** machen nur
+„Rechnung anlegen“, „ZUGFeRD-PDF erzeugen“ und „Status setzen“; sie tragen den Tag `changes-data`.
+
+Ohne Oberfläche läuft die Collection mit der Bruno-CLI, aufgerufen im Ordner `bruno`:
+
+```bash
+npx @usebruno/cli@4.4.0 run -r --env production --env-var "apiKey=$API_KEY"
+```
+
+Mit einem Live-Key legt der Lauf eine Rechnung an und stellt sie endgültig aus. Mit `--exclude-tags=changes-data` legt
+er nichts an und ändert keine Rechnung; „Datei prüfen“ zählt weiter zum Prüfkontingent. Dann schlagen „Datei laden“ und
+„Rechnungsakte lesen“ mangels ID mit `404` fehl. Mit einem Test-Key schlagen die drei Aufrufe unter „Rechnungsakten“
+fehl (`403`, danach zweimal `404`).
+
+## Postman, Insomnia
+
+Postman und Insomnia importieren das OpenAPI-Schema direkt: „Import“ → URL
 `https://www.e-rechnungsfreund.de/api/v1/schema/`. Als Authentifizierung einen Header
 `Authorization: Api-Key <Ihr Key>` setzen. So ist die Sammlung immer auf dem Stand der API.
 
@@ -128,7 +160,8 @@ Minimal examples (curl, Python, PHP, Node.js) for the public REST API of
 [E-Rechnungsfreund](https://www.e-rechnungsfreund.de/en/api/?mtm_campaign=profil-github): create an invoice from
 `invoice.json`, generate a ZUGFeRD PDF (PDF/A-3b, EN 16931) and validate it. Set your API key in the environment
 variable `API_KEY` and run one of the scripts. OpenAPI schema: <https://www.e-rechnungsfreund.de/api/v1/schema/>,
-interactive docs: <https://www.e-rechnungsfreund.de/api/v1/docs/>. To validate e-invoices in GitHub Actions, see
+interactive docs: <https://www.e-rechnungsfreund.de/api/v1/docs/>. A ready-made [Bruno](https://www.usebruno.com/)
+collection is in `bruno/` (descriptions in German). To validate e-invoices in GitHub Actions, see
 `validate-e-invoices.yml` and the action [Validate e-invoice](https://github.com/e-rechnungsfreund/validate-e-invoice-action).
 
 ## Lizenz / License

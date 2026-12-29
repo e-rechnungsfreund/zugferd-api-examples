@@ -1,0 +1,34 @@
+info:
+  name: Status setzen
+  type: http
+  seq: 3
+  tags:
+    - changes-data
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/managed-invoices/:id/set-status/"
+  params:
+    - name: id
+      value: "{{managedInvoiceId}}"
+      type: path
+      description: ID der Rechnungsakte, kommt aus „Rechnungsakten suchen“
+  body:
+    type: json
+    data: |-
+      {
+        "status": "issued"
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+docs: |-
+  **Dauerhafte Änderung an einer echten Rechnung:** setzt eine ausgehende Rechnung von `draft` auf `issued` (ausgestellt).
+  Zurück auf `draft` geht es nicht, danach ist nur noch `cancelled` (storniert) möglich.
+
+  Eingehende Rechnungen kennen `in_review`, `approved` und `disputed`. „Bezahlt“ und „überfällig“ ergeben sich aus den
+  Zahlungen und dem Fälligkeitsdatum und lassen sich nicht setzen. Braucht einen Live-Key.

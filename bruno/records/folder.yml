@@ -1,0 +1,7 @@
+info:
+  name: Rechnungsakten
+  type: folder
+  seq: 4
+
+docs: |-
+  Rechnungsakten lesen und den Status setzen. Braucht einen Live-Key; Test-Keys lehnt die API mit 403 ab.
